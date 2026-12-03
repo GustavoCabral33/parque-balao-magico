@@ -1,0 +1,15 @@
+{
+  "name": "parque-balao-magico",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de Gerenciamento — Parque Balão Mágico",
+  "scripts": {
+    "instalar": "npm install --prefix backend && npm install --prefix frontend",
+    "migrate": "npm run migrate --prefix backend",
+    "seed": "npm run seed --prefix backend",
+    "api": "npm run dev --prefix backend",
+    "web": "npm run dev --prefix frontend",
+    "test": "npm test --prefix backend",
+    "build": "npm run build --prefix frontend"
+  }
+}
