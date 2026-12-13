@@ -128,6 +128,7 @@ A documentação da Macro Entrega 4 está em [docs/fase-4](docs/fase-4):
 - [Manual do usuário](docs/fase-4/Manual_do_Usuario.md)
 - [Relatório de utilização de IA](docs/fase-4/Relatorio_de_Utilizacao_de_IA.md)
 - [Checklist de entrega](docs/fase-4/Checklist_de_Entrega.md)
+- [Registro de validação CI](docs/fase-4/Registro_Validacao_CI.md)
 
 Configurações de implantação:
 - `render.yaml`: serviço da API no Render, migrations no pre-deploy e health check.
