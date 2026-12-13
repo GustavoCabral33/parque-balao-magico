@@ -17,7 +17,7 @@
 - [ ] Criar credenciais próprias de demonstração; não usar seed padrão em produção.
 
 ## Testes e evidências
-- [ ] Conferir execução atual do workflow na aba Actions.
+- [x] Workflow CI executado: 80 testes de backend aprovados e build do frontend concluído (registro em `Registro_Validacao_CI.md`).
 - [ ] Executar e registrar testes do backend.
 - [ ] Executar build do frontend.
 - [ ] Registrar data/hora, logs e capturas reais.
