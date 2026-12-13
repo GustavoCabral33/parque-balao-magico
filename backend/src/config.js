@@ -2,9 +2,16 @@ require('dotenv').config({ quiet: true });
 
 const env = process.env.NODE_ENV || 'development';
 
-if (env === 'production' && !process.env.JWT_SECRET) {
-  throw new Error('JWT_SECRET é obrigatório em produção.');
+if (env === 'production') {
+  if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET é obrigatório em produção.');
+  if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL é obrigatório em produção.');
+  if (!process.env.CORS_ORIGIN) throw new Error('CORS_ORIGIN é obrigatório em produção.');
 }
+
+const corsOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
 
 module.exports = {
   env,
@@ -14,7 +21,6 @@ module.exports = {
   sessaoHoras: Number(process.env.SESSAO_HORAS || 8),
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS || 10),
   fusoParque: process.env.PARK_TZ || 'America/Fortaleza',
-  corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:5173',
-  // Limite de tentativas de login por IP (janela de 15 min). Desligado nos testes.
+  corsOrigins,
   loginMaxTentativas: Number(process.env.LOGIN_MAX_TENTATIVAS || 10),
 };
