@@ -1,4 +1,6 @@
-// Cliente HTTP da API. O token fica apenas em memória/sessionStorage da aba (some ao fechar o navegador).
+// Cliente HTTP da API. Em produção, VITE_API_URL aponta para a origem pública do backend.
+// Em desenvolvimento, a URL vazia mantém o proxy /api configurado no Vite.
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\\/$/, '');
 const CHAVE = 'balao_sessao';
 
 export function lerSessao() {
@@ -45,13 +47,12 @@ async function requisitar(metodo, caminho, corpo) {
 
   let resposta;
   try {
-    resposta = await fetch(`/api${caminho}`, {
+    resposta = await fetch(`${API_BASE}/api${caminho}`, {
       method: metodo,
       headers: cabecalhos,
       body: corpo ? JSON.stringify(corpo) : undefined,
     });
   } catch {
-    // RNF06: mensagem clara na indisponibilidade, orientando o procedimento de contingência.
     throw new ErroApi(0, 'Sem conexão com o servidor. Anote a venda manualmente e lance depois (procedimento de contingência).');
   }
 
