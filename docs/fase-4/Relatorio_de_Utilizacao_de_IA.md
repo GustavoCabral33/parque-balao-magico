@@ -56,7 +56,7 @@ O projeto utiliza dados fictícios no seed. Não devem ser enviados à IA dados 
 | Documentação técnica | Preparada e versionada na pasta docs/fase-4; requer revisão final da equipe. |
 | Manual do usuário | Preparado com base nas funções documentadas; requer conferência na interface e capturas reais. |
 | Relatório de IA | Preparado, distinguindo o uso de IA da Fase 3 e da Fase 4. |
-| Configuração de CI | Workflow adicionado; resultado depende da execução do GitHub Actions. |
+| Configuração de CI | Validada na execução #7 do GitHub Actions: 80 testes do backend aprovados e build do frontend concluído. Evidência em `Registro_Validacao_CI.md`. |
 | Configuração de hospedagem | Arquivos de configuração preparados; publicação e provisionamento externos pendentes. |
 | Aplicação implantada | Não declarada como concluída até existir URL pública e validação de acesso. |
 | Apresentação final | Roteiro preparado; deve receber URL e evidências reais após a implantação. |
