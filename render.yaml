@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: parque-balao-magico-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    preDeployCommand: npm run migrate
+    startCommand: npm start
+    healthCheckPath: /api/saude
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN
+        sync: false
+      - key: PARK_TZ
+        value: America/Fortaleza
+      - key: SESSAO_HORAS
+        value: "8"
+      - key: BCRYPT_ROUNDS
+        value: "12"
