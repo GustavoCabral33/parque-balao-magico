@@ -1,6 +1,6 @@
 // Cliente HTTP da API. Em produção, VITE_API_URL aponta para a origem pública do backend.
 // Em desenvolvimento, a URL vazia mantém o proxy /api configurado no Vite.
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\\/$/, '');
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 const CHAVE = 'balao_sessao';
 
 export function lerSessao() {
