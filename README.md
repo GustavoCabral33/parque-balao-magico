@@ -118,3 +118,21 @@ Ajustes feitos durante a implementação, todos em `database/migrations/002_ajus
 ## Uso de Inteligência Artificial
 
 O uso de IA neste projeto está documentado em [`Registro_de_Utilizacao_da_IA.pdf`](Registro_de_Utilizacao_da_IA.pdf).
+
+
+## Fase 4 — Deployment e documentação
+
+A documentação da Macro Entrega 4 está em [docs/fase-4](docs/fase-4):
+
+- [Documentação técnica e implantação](docs/fase-4/README_Tecnico.md)
+- [Manual do usuário](docs/fase-4/Manual_do_Usuario.md)
+- [Relatório de utilização de IA](docs/fase-4/Relatorio_de_Utilizacao_de_IA.md)
+- [Checklist de entrega](docs/fase-4/Checklist_de_Entrega.md)
+
+Configurações de implantação:
+- `render.yaml`: serviço da API no Render, migrations no pre-deploy e health check.
+- `frontend/vercel.json`: fallback de rotas SPA na Vercel.
+- `frontend/.env.example`: variável `VITE_API_URL` para apontar o frontend à API publicada.
+- `.github/workflows/ci.yml`: testes de backend com PostgreSQL e build do frontend em pushes e pull requests.
+
+**Importante:** os arquivos preparam a publicação, mas não significam que a aplicação esteja hospedada. A equipe deve provisionar o banco, configurar as variáveis secretas, publicar os serviços e preencher as URLs/evidências reais no checklist antes da apresentação.
