@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: balao
+          POSTGRES_PASSWORD: balao123
+          POSTGRES_DB: balao_magico_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U balao -d balao_magico_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Instalar dependências do backend
+        working-directory: backend
+        run: npm ci
+      - name: Executar testes automatizados
+        working-directory: backend
+        env:
+          TEST_DATABASE_URL: postgres://balao:balao123@localhost:5432/balao_magico_test
+        run: npm test
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Instalar dependências do frontend
+        working-directory: frontend
+        run: npm ci
+      - name: Gerar build de produção
+        working-directory: frontend
+        run: npm run build
